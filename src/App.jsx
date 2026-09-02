@@ -1,7 +1,8 @@
 // src/App.jsx
 import { useEffect, useState } from "react";
 import {
-  BrowserRouter as Router,
+  // BrowserRouter as Router,
+  HashRouter as Router,
   Routes,
   Route,
   NavLink,
@@ -259,9 +260,15 @@ const ProjectsPage = ({ data }) => (
           >
             <div>
               <div className="flex justify-between items-start gap-4 mb-4">
-                <h4 className="text-lg md:text-xl font-bold text-white group-hover:text-emerald-300 transition-colors line-clamp-2">
-                  {project.title}
-                </h4>
+                {project.link ? (
+                  <a href={project.link} target="_blank" rel="noreferrer" className="text-lg md:text-xl font-bold text-white hover:text-emerald-300 transition-colors line-clamp-2 underline decoration-emerald-500/30 underline-offset-4">
+                    {project.title}
+                  </a>
+                ) : (
+                  <h4 className="text-lg md:text-xl font-bold text-white group-hover:text-emerald-300 transition-colors line-clamp-2">
+                    {project.title}
+                  </h4>
+                )}
               </div>
               <p className="text-slate-400 text-sm leading-relaxed border-t border-white/5 pt-3">
                 {project.desc}
