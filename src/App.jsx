@@ -101,7 +101,7 @@ const BackgroundPage = ({ data }) => (
     {/* Education */}
     <section className="bg-white/5 p-8 rounded-3xl border border-white/10">
       <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
-        🎓 Education
+        Education
       </h3>
       <div className="space-y-6">
         {data.education.map((edu, idx) => (
@@ -119,7 +119,7 @@ const BackgroundPage = ({ data }) => (
     {/* Skills */}
     <section className="bg-white/5 p-8 rounded-3xl border border-white/10">
       <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
-        ⚡ Skills
+        Skills
       </h3>
 
       {/* Hard Skills */}
@@ -160,7 +160,7 @@ const BackgroundPage = ({ data }) => (
     {/* Publications */}
     <section className="bg-white/5 p-8 rounded-3xl border border-white/10 md:col-span-2">
       <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
-        📚 Publications
+        Publications
       </h3>
       <div className="space-y-6">
         {data.publications.map((pub, idx) => (
@@ -182,7 +182,7 @@ const BackgroundPage = ({ data }) => (
     {/* Languages */}
     <section className="bg-white/5 p-8 rounded-3xl border border-white/10 md:col-span-2">
       <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
-        🌍 Languages
+        Languages
       </h3>
       <div className="flex flex-wrap gap-4">
         {data.languages.map((lang, idx) => (
@@ -213,7 +213,7 @@ const ProjectsPage = ({ data }) => (
     {/* SEKSI 1: PROFESSIONAL EXPERIENCE (TIMELINE LAYOUT) */}
     <section className="bg-white/5 p-6 md:p-10 rounded-3xl border border-white/10 shadow-2xl">
       <h3 className="text-2xl md:text-3xl font-bold text-white mb-2 flex items-center gap-3">
-        💼 Professional Experience
+        Professional Experience
       </h3>
       <p className="text-slate-400 text-sm mb-10">Riwayat karir dan pengalaman profesional di industri software.</p>
       
@@ -233,7 +233,7 @@ const ProjectsPage = ({ data }) => (
                   <p className="text-teal-400 font-medium text-sm mt-0.5">{exp.company}</p>
                 </div>
                 <span className="inline-flex items-center px-3 py-1 bg-teal-900/40 text-teal-200 text-xs font-medium rounded-lg border border-teal-500/20 whitespace-nowrap self-start">
-                  🗓️ {exp.date}
+                  {exp.date}
                 </span>
               </div>
               <p className="text-slate-400 text-sm leading-relaxed border-t border-white/5 pt-3">
@@ -248,7 +248,7 @@ const ProjectsPage = ({ data }) => (
     {/* SEKSI 2: FEATURED PROJECTS (GRID CARDS LAYOUT) */}
     <section className="bg-white/5 p-6 md:p-10 rounded-3xl border border-white/10 shadow-2xl">
       <h3 className="text-2xl md:text-3xl font-bold text-white mb-2 flex items-center gap-3">
-        🚀 Technical Projects
+        Technical Projects
       </h3>
       <p className="text-slate-400 text-sm mb-8">Daftar proyek aplikasi, riset akademik, dan platform yang pernah dikembangkan.</p>
       
@@ -260,19 +260,20 @@ const ProjectsPage = ({ data }) => (
           >
             <div>
               <div className="flex justify-between items-start gap-4 mb-4">
-                {project.link ? (
-                  <a href={project.link} target="_blank" rel="noreferrer" className="text-lg md:text-xl font-bold text-white hover:text-emerald-300 transition-colors line-clamp-2 underline decoration-emerald-500/30 underline-offset-4">
-                    {project.title}
-                  </a>
-                ) : (
-                  <h4 className="text-lg md:text-xl font-bold text-white group-hover:text-emerald-300 transition-colors line-clamp-2">
-                    {project.title}
-                  </h4>
-                )}
+                <h4 className="text-lg md:text-xl font-bold text-white group-hover:text-emerald-300 transition-colors line-clamp-2">
+                  {project.title}
+                </h4>
               </div>
               <p className="text-slate-400 text-sm leading-relaxed border-t border-white/5 pt-3">
                 {project.desc}
               </p>
+              {project.link && (
+                <div className="mt-3 pt-3 border-t border-white/5">
+                  <a href={project.link} target="_blank" rel="noreferrer" className="text-emerald-400 hover:text-emerald-300 text-sm underline underline-offset-2 flex items-center gap-1 break-all">
+                    🔗 {project.link}
+                  </a>
+                </div>
+              )}
             </div>
             
             <div className="mt-6 pt-3 border-t border-white/5 flex items-center justify-between">
